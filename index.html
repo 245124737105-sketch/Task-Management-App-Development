@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Prism | Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">TP</div>
+        <div>
+          <h1>Task Prism</h1>
+          <p>Organize, update, and conquer your priorities.</p>
+        </div>
+      </div>
+      <button class="auth-toggle" id="authToggle">Login / Register</button>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel intro-panel">
+        <div class="panel-heading">
+          <span>✨</span>
+          <h2>Task management with style</h2>
+        </div>
+        <p>Plan smart with a visually rich task dashboard, intuitive controls, and responsive polish across desktop and mobile.</p>
+        <div class="feature-grid">
+          <article>
+            <h3>Fast CRUD</h3>
+            <p>Create, update, and remove tasks in real-time with smooth interactions.</p>
+          </article>
+          <article>
+            <h3>Smart priorities</h3>
+            <p>Set due dates, categories, and priority badges for each task.</p>
+          </article>
+          <article>
+            <h3>Responsive layout</h3>
+            <p>Designed to look amazing on mobile, tablet, and desktop screens.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel auth-panel glass-card" id="authPanel">
+        <div class="auth-header">
+          <h2>Welcome back</h2>
+          <p>Secure your task list with a simple authentication flow.</p>
+        </div>
+        <form id="authForm" class="auth-form">
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" placeholder="Enter your password" required />
+          </label>
+          <button type="submit" class="primary-btn">Login</button>
+        </form>
+        <button class="ghost-btn" id="switchMode">Create an account</button>
+      </section>
+
+      <section class="panel board-panel" id="boardPanel">
+        <div class="board-header">
+          <div>
+            <p class="overline">Task Board</p>
+            <h2 id="dashboardTitle">Your task collection</h2>
+          </div>
+          <div class="board-actions">
+            <button class="secondary-btn" id="refreshTasks">Refresh</button>
+            <button class="primary-btn" id="newTaskBtn">New task</button>
+          </div>
+        </div>
+
+        <div class="task-toolbar">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search tasks..." />
+          </div>
+          <div class="status-filters">
+            <button data-filter="all" class="filter-btn active">All</button>
+            <button data-filter="active" class="filter-btn">Open</button>
+            <button data-filter="completed" class="filter-btn">Done</button>
+          </div>
+        </div>
+
+        <div class="task-grid" id="taskGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-card glass-card">
+      <div class="modal-title">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <form id="taskForm" class="task-form">
+        <label>
+          Task title
+          <input type="text" name="title" placeholder="Design new onboarding flow" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4" placeholder="Add context and notes for the task"></textarea>
+        </label>
+        <div class="form-row">
+          <label>
+            Priority
+            <select name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input type="date" name="dueDate" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="toggle-row">
+            <input type="checkbox" name="completed" />
+            <span>Mark as completed</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelTask">Cancel</button>
+          <button type="submit" class="primary-btn">Save task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
